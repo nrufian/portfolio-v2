@@ -1,0 +1,329 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
+  color: #3d3d3d;
+  background: #fffdee;
+}
+
+.case-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 52px 48px;
+}
+
+.case-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("../assets/case-swim-england/bg-texture.png") center / cover no-repeat;
+}
+
+.case-page::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: rgba(253, 243, 244, 0.5);
+}
+
+.case-main {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.stack--tight {
+  align-items: center;
+}
+
+.nav {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: 0.15px;
+}
+
+.nav a {
+  color: #3d3d3d;
+  text-decoration: none;
+}
+
+.title {
+  margin: 0;
+  font-family: "Averia Serif Libre", serif;
+  color: #3d3d3d;
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+.lede {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.lede p {
+  margin: 0;
+}
+
+.lede a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #3d3d3d;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 24px;
+}
+
+.label {
+  margin: 0 0 12px;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  color: #3d3d3d;
+  font-size: 14px;
+  line-height: 17px;
+  text-transform: uppercase;
+}
+
+.value {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.value p {
+  margin: 0;
+}
+
+.outcome {
+  padding-bottom: 32px;
+}
+
+.outcome-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.score {
+  margin: 0;
+  font-family: "Averia Serif Libre", serif;
+  color: #3d3d3d;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.section {
+  padding: 32px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.quote {
+  margin: 0;
+  font-family: "Averia Serif Libre", serif;
+  color: #3d3d3d;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.quote p {
+  margin: 0;
+}
+
+.prose {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.img-frame {
+  width: 100%;
+  border-radius: 2px;
+  background: #fffdf9;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.img-frame picture {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.img-frame img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.inline-icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.two-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.caption-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.caption-row img {
+  width: 16px;
+  height: 14px;
+}
+
+.subhead {
+  margin: 0;
+  font-family: "Averia Serif Libre", serif;
+  color: #3d3d3d;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+.compact-head {
+  padding: 0;
+  gap: 11.5px;
+}
+
+.nav-compare {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+}
+
+.nav-compare__col {
+  flex: 1 1 0;
+}
+
+.footer {
+  margin: 78px auto 0;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+  color: #3d3d3d;
+  font-size: 15px;
+  letter-spacing: 0.15px;
+}
+
+.footer-row p {
+  margin: 0;
+}
+
+.footer-links {
+  display: flex;
+  gap: 32px;
+}
+
+.footer-links a {
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .case-page {
+    padding: 52px 24px;
+  }
+
+  .case-main {
+    gap: 28px;
+  }
+
+  .title,
+  .quote {
+    font-size: 28px;
+  }
+
+  .subhead {
+    font-size: 22px;
+  }
+
+  .nav-compare {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .footer {
+    margin-top: 56px;
+  }
+
+  .footer-row {
+    gap: 24px 16px;
+  }
+
+  .footer-links {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .case-page {
+    padding: 40px 16px;
+  }
+
+  .title,
+  .quote {
+    font-size: 24px;
+  }
+
+  .label,
+  .value,
+  .prose,
+  .footer-row,
+  .nav {
+    font-size: 14px;
+  }
+}
