@@ -1,0 +1,136 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
+  color: #3d3d3d;
+  background: #fdf3f4;
+}
+
+.resources-page {
+  padding: 52px 40px;
+}
+
+.resources-shell {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.resources-nav-wrap {
+  width: 100%;
+}
+
+.resources-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: 0.15px;
+}
+
+.resources-nav a {
+  color: #3d3d3d;
+  text-decoration: none;
+}
+
+.resources-content {
+  width: min(700px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.resources-lead {
+  margin: 0;
+  font-family: "Averia Serif Libre", serif;
+  font-size: 24px;
+  line-height: 1.6;
+  color: #4a4848;
+}
+
+.resource-group {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.resource-group h2 {
+  margin: 0;
+  font-family: "Averia Serif Libre", serif;
+  font-size: 20px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #4a4848;
+}
+
+.resource-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.resource-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.resource-list a {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #201e1e;
+  text-decoration: underline;
+  text-decoration-color: #9a9a9a;
+  text-underline-offset: 3px;
+}
+
+.resource-list a:hover {
+  text-decoration-color: #201e1e;
+}
+
+.resource-note {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #656565;
+}
+
+.resource-source {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #9a9a9a;
+}
+
+@media (max-width: 768px) {
+  .resources-page {
+    padding: 52px 24px;
+  }
+
+  .resources-content {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .resources-shell,
+  .resources-content {
+    gap: 40px;
+  }
+
+  .resources-lead {
+    font-size: 22px;
+  }
+}
