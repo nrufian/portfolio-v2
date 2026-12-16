@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>General Charter Sign-in Redesign</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital@0;1&family=Geist:wght@400&family=Geist+Mono:wght@400&family=Inter:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/case-study.css" />
+  </head>
+  <body>
+    <div class="case-page">
+      <main class="case-main">
+        <header class="stack stack--tight">
+          <nav class="nav">
+            <a href="./index.html">Home</a>
+            <a href="./about.html">About Me</a>
+          </nav>
+        </header>
+        <header>
+          <h1 class="title">General Charter</h1>
+          <div class="lede">
+            <p>A redesign of the General Charter admin sign-in and reset password flow.</p>
+            <p>Pick a screen and a device, then compare the old and new versions side by side or with the slider.</p>
+          </div>
+        </header>
+
+        <section class="section compare">
+          <p class="label">Before and after</p>
+          <div class="compare__controls">
+            <div class="compare__group" id="screens"></div>
+            <div class="compare__group" id="states"></div>
+            <div class="compare__group" id="devices"></div>
+            <div class="compare__group" id="modes"></div>
+          </div>
+          <div class="compare__stage" id="stage"></div>
+        </section>
+
+        <section class="section">
+          <p class="label">What changed</p>
+          <h2 class="title" id="nh"></h2>
+          <ul class="prose compare__notes" id="nl"></ul>
+          <p class="caption-row compare__foot">
+            Rendered at 1440×900 and 390×844. Sign-in calls are stubbed, so these show layout and validation, not live
+            server responses. Sample email and password are made up.
+          </p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-row">
+          <p>Last updated 12.16.2026</p>
+          <div class="footer-links">
+            <a href="https://linkedin.com" target="_blank" rel="noreferrer">linkedin.com</a>
+            <a href="https://x.com" target="_blank" rel="noreferrer">x.com</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      {
+        const SCREENS = [
+          {
+            id: 'login',
+            name: 'Login',
+            states: [['empty', 'Empty'], ['filled', 'Filled'], ['errors', 'Submitted empty']],
+            notes: [
+              '<b>Layout:</b> the two-column page with the teal tagline panel and ADMIN badge is now one centred column, max 448px wide.',
+              '<b>Heading:</b> "Sign into General Charter Admin" becomes "General Charter" with the subtitle "Every case, every lead, in one place".',
+              '<b>Google:</b> the teal filled "Sign in with Google" becomes a white outlined "Continue with Google" pill.',
+              '<b>Main button:</b> teal "Sign In" becomes "Login". It stays dimmed until both fields are filled, then turns black.',
+              '<b>Reset link:</b> "Reset Password" moved from the footer row to "Forgot password?" beside the Password label.',
+              '<b>Password toggle:</b> the "Show" text is now an eye icon, shown only once something is typed.',
+              '<b>Fields:</b> required asterisks are gone and inputs are 50px pills.'
+            ]
+          },
+          {
+            id: 'request',
+            name: 'Reset: request code',
+            states: [['empty', 'Empty'], ['filled', 'Filled'], ['errors', 'Submitted empty']],
+            notes: [
+              '<b>Shell:</b> the old page sits inside the marketing layout, with a sidebar on desktop and a top bar on phones. The new one uses the login page layout with no nav.',
+              '<b>Card:</b> the white card on a teal field is gone; the form sits on plain white like login.',
+              '<b>Copy:</b> "Reset Password" and "Send Reset Code" are now sentence case, with the subtitle "We\'ll email you a code to reset it".',
+              '<b>Button:</b> the pale teal button becomes the same dimmed/black pill as login.',
+              '<b>Back link:</b> "Back to Login" becomes "Remember your password? Log in".'
+            ]
+          },
+          {
+            id: 'code',
+            name: 'Reset: enter code',
+            states: [['empty', 'Empty'], ['filled', 'Filled'], ['errors', 'Submitted empty']],
+            notes: [
+              '<b>Heading:</b> "Reset Password" becomes "Set a new password" with "Enter the 6-digit code from your email".',
+              '<b>Errors:</b> the old fields used the browser\'s native required check, so submitting empty showed only a browser popup (not captured in a screenshot) and no inline messages. The new page shows an inline error under each field.',
+              '<b>Password rules:</b> the ⓘ tooltip next to New Password is replaced by a visible hint: "8+ characters, a number, and one of !@#$%^,.&amp;*".',
+              '<b>Toggles:</b> "Show" text becomes eye icons on both password fields.',
+              '<b>Back link:</b> "Back to Login" becomes "Didn\'t get a code? Try again".'
+            ]
+          },
+          {
+            id: 'link',
+            name: 'Reset: from email link',
+            states: [['empty', 'Empty'], ['filled', 'Filled']],
+            notes: [
+              '<b>Code field:</b> opening the emailed link used to show the raw token prefilled in a "Reset Code" field. The new page hides the code field because the link already carries it.',
+              '<b>Heading:</b> "Set a new password" with "Choose a new password for your account".',
+              '<b>Back link:</b> "Link not working? Try again" sends people to request a fresh code.'
+            ]
+          }
+        ];
+        const DIR = './assets/case-general-charter/';
+        const W = { desktop: [1440, 900], mobile: [390, 844] };
+        const s = { screen: 'login', state: 'empty', device: 'desktop', mode: 'side' };
+        const el = id => document.getElementById(id);
+        const current = () => SCREENS.find(x => x.id === s.screen);
+        const btn = (key, val, label) =>
+          `<button type="button" class="compare__chip" data-g="${key}" data-v="${val}" aria-pressed="${s[key] === val}">${label}</button>`;
+        const group = (label, key, items) =>
+          `<span class="compare__group-label">${label}</span>` + items.map(x => btn(key, x[0], x[1])).join('');
+
+        function bar() {
+          const sc = current();
+          if (!sc.states.some(x => x[0] === s.state)) s.state = sc.states[0][0];
+          el('screens').innerHTML = group('Screen', 'screen', SCREENS.map(x => [x.id, x.name]));
+          el('states').innerHTML = group('State', 'state', sc.states);
+          el('devices').innerHTML = group('Device', 'device', [['desktop', 'Desktop'], ['mobile', 'Mobile']]);
+          el('modes').innerHTML = group('View', 'mode', [['side', 'Side by side'], ['slider', 'Slider']]);
+          el('nh').textContent = sc.name;
+          el('nl').innerHTML = sc.notes.map(n => `<li>${n}</li>`).join('');
+        }
+
+        const src = v => `${DIR}${v}-${s.device}-${s.screen}-${s.state}.webp`;
+        const alt = v => `${v === 'before' ? 'Before' : 'After'}: ${current().name}, ${s.state}, ${s.device}`;
+
+        function stage() {
+          const st = el('stage');
+          const [w, h] = W[s.device];
+          st.className = 'compare__stage' + (s.device === 'mobile' ? ' is-mobile' : '');
+          if (s.mode === 'side') {
+            st.innerHTML = `<div class="compare__pair">${['before', 'after']
+              .map(
+                v => `<figure class="compare__fig"><figcaption class="caption-row">${v === 'before' ? 'Before' : 'After'}</figcaption><img src="${src(v)}" width="${w}" height="${h}" alt="${alt(v)}"></figure>`
+              )
+              .join('')}</div>`;
+            return;
+          }
+          st.innerHTML = `<div class="compare__slide-wrap">
+            <div class="caption-row compare__tags"><span>Before</span><span>After</span></div>
+            <div class="compare__slide" id="sl">
+              <img src="${src('after')}" width="${w}" height="${h}" alt="${alt('after')}">
+              <div class="compare__top" id="top"><img src="${src('before')}" width="${w}" height="${h}" alt="${alt('before')}"></div>
+              <div class="compare__handle" id="hd"></div>
+            </div>
+            <input class="compare__range" type="range" id="rg" min="0" max="100" value="50" aria-label="Slider position">
+          </div>`;
+          const set = p => {
+            el('top').style.clipPath = `inset(0 ${100 - p}% 0 0)`;
+            el('hd').style.left = p + '%';
+            el('rg').value = p;
+          };
+          set(50);
+          el('rg').addEventListener('input', e => set(+e.target.value));
+          const sl = el('sl');
+          let drag = false;
+          const mv = e => {
+            const r = sl.getBoundingClientRect();
+            set(Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)));
+          };
+          sl.addEventListener('pointerdown', e => {
+            drag = true;
+            sl.setPointerCapture(e.pointerId);
+            mv(e);
+          });
+          sl.addEventListener('pointermove', e => drag && mv(e));
+          sl.addEventListener('pointerup', () => (drag = false));
+        }
+
+        function render() {
+          bar();
+          stage();
+        }
+
+        document.addEventListener('click', e => {
+          const b = e.target.closest('button[data-g]');
+          if (!b) return;
+          s[b.dataset.g] = b.dataset.v;
+          render();
+        });
+        render();
+      }
+    </script>
+  </body>
+</html>
